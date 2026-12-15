@@ -31,18 +31,18 @@ npm run dev              # http://localhost:5191 (port via VITE_PORT in .env)
 
 ### Browse every page without logging in
 
-For local UI work, mint a long-lived dev JWT from `../core/.env` and let the SPA
-use it automatically — no login screen, no server change, no rebuild:
+For local UI work you can bypass the login screen and browse with local sample
+data (no core, no token):
 
 ```bash
 npm run auth:off         # writes VITE_DEV_* into .env.local, Vite reloads
 npm run auth:on          # clears those keys, login is required again
 ```
 
-The command only touches `admin/.env.local` (gitignored); the core keeps its
-normal JWT checks. Refresh the browser after toggling. While it is enabled, the
-conversations inbox (list, threads, handoff and replies) uses local sample data
-instead of the backend — nothing is fetched from `/admin/contacts`.
+The command only touches `admin/.env.local` (gitignored). Refresh the browser
+after toggling. While it is enabled, the conversations inbox (list, threads,
+handoff and replies) uses local sample data instead of the backend — nothing is
+fetched from `/admin/contacts`.
 
 ## i18n
 
